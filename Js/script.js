@@ -1,44 +1,61 @@
-document.addEventListener("DOMContentLoaded", () => {
-    //all the code will be here
-    const btnAdd = document.getElementById("btnAdd");
-    const imputItem = document.getElementById("txtItem");
-    const list = document.getElementById("itemList");
+document.addEventListener('DOMContentLoaded', ()=>{
+    const bntAdd = document.getElementById('btnAdd');
+    const inputItem = document.getElementById('txtItem');
+    const list = document.getElementById('itemList');
 
-    //array of items whith anonymous obj (obj constructor, obj literaly)
+    // array of items
     let items = [
-        {name: "Laptop", purchase: false},
-        {name: "SpeaKers", purchase:true},
-        {name: "MackBook", purchase: false}
+        {name: 'Laptop', purchase: false},
+        {name: 'Mouse', purchase: true},
+        {name: 'Keyboard', purchase: false}
     ];
 
     function renderList(){
-        list.innerHTML = ""; //clear the canvas
+        list.innerHTML = '';
 
-        items.forEach((item,index) => {
-            //console.log(item,index);
-            let li=document.createElement("li");
-            li.innerHTML=`
-            <span>${item.name}</span>
-            <button>Delete</button>`;
-            console.log (li);
+        items.forEach((item, index) => {
+            let li = document.createElement('li');
+
+            const span = document.createElement('span');
+            span.textContent = item.name;
+
+            const btnEdit = document.createElement('button');
+            btnEdit.textContent = "Edit";
+            // edit event the index
+            btnEdit.addEventListener("click", () => {
+                items.splice(index, 1, { name: prompt("Edit item:", item.name) || item.name, purchase: item.purchase });
+                renderList();
+            });
+            li.appendChild(span);
+            li.appendChild(btnEdit);
             list.appendChild(li);
+            
+            // button delete
+            const btnDelete = document.createElement('button');
+            btnDelete.textContent = "Delete";
+
+            // delete event
+            btnDelete.addEventListener("click", () => {
+                items.splice(index, 1); // delete item
+                renderList(); 
+            });
+
+            li.appendChild(span);
+            li.appendChild(btnDelete);
+            list.appendChild(li);
+
 
         });
     }
-    
-    renderList(); //inital render
-    //deleting items
-    
-    //hook event add
-    btnAdd.addEventListener("click", () => {
-        let item = imputItem.value; //getting value from input
-        console.log(item); //print the value
-        items.push({name:item, purchase:false});
-        console.log(items); //print the value
-        //Display the new item
-        renderList();
 
-        
+    // hook event add
+    bntAdd.addEventListener("click", ()=>{
+        let item = inputItem.value.trim();
+        if(item === "") return;
+        items.push({ name: item, purchase: false });
+        inputItem.value = "";
+        renderList();
     });
 
+    renderList(); // initial render
 });
